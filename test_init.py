@@ -19,8 +19,11 @@ def test_empty_journal_length():
     # a root inode (64 bytes)
     # a single inode map entry (16*4 = 64 bytes)
     # Total: 5252 bytes
+
+    # Now that we have segment structure its larger
+    # since we include the whole active segment size
     s = os.stat("lfstest.log")
-    assert s.st_size == 5252 
+    assert s.st_size == 73856 
 
 def test_root_directory_contents():
     # Use LFS_Log to open existing journal
